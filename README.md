@@ -74,3 +74,14 @@ happens, the keyboard stays hidden.
 Left to right: typing with the keyboard shown, after the back gesture (field
 still focused), after `focus()` (keyboard still hidden).
 
+### React Native comparison
+
+React Native's own `TextInput` behaves the same way on this emulator. Its
+`focus()` goes through `TextInputState.focusTextInput`, which returns early
+when the input is already the currently focused one
+(`currentlyFocusedInputRef !== textField`), so no native `focus` command and no
+keyboard request is sent. The `@expo/ui` behavior therefore matches React
+Native core here rather than diverging from it; the difference is only that
+`@expo/ui` reaches the native `focus` handler, which calls
+`FocusRequester.requestFocus()` without showing the keyboard.
+
