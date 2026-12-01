@@ -1,0 +1,8 @@
+expo/expo#54647 scripted run with the fix (patched @expo/ui built from source), 12/01/26, emulator Medium_Phone_API_37.0 (Android 17)
+21:00:14 cold start | mInputShown=false
+21:00:17 tap @expo/ui field + type 'Thanks' | mInputShown=true
+21:00:20 system back (keyevent 4) | mInputShown=false
+21:00:23 tap Reply (focus()) | mInputShown=true
+21:00:29 system back, then tap blur() + focus() | mInputShown=true
+21:00:35 RN field: tap, then system back | mInputShown=false
+21:00:38 tap Reply (RN focus()) | mInputShown=false
