@@ -147,6 +147,17 @@ Same scripted run with the patch ([media/fixed-tap-log.txt](media/fixed-tap-log.
 Left: published package, `focus()` leaves the keyboard hidden. Right: with the
 patch, the keyboard is back.
 
+| File | Content |
+| --- | --- |
+| [media/fixed-04-after-focus-call.png](media/fixed-04-after-focus-call.png) | After `focus()` with the patch, keyboard shown |
+| [media/before-after-focus-call.png](media/before-after-focus-call.png) | The `focus()` step before and after, side by side |
+| [media/fixed-01-initial.png](media/fixed-01-initial.png) to [media/fixed-07-rn-after-focus-call.png](media/fixed-07-rn-after-focus-call.png) | Every step with the patch |
+| [media/fixed-recording.mp4](media/fixed-recording.mp4) | Recording of the scripted run with the patch |
+| [media/fixed-recording.gif](media/fixed-recording.gif) | Same recording as GIF |
+| [media/fixed-tap-log.txt](media/fixed-tap-log.txt) | Timestamped steps with the IME state, with the patch |
+
+![Scripted run with the patch](media/fixed-recording.gif)
+
 ## Workaround
 
 Call `blur()` before `focus()` so a real focus transition happens.
