@@ -29,6 +29,12 @@ export default function App() {
     setLastCall(`focus() while focused=${focused}`);
   };
 
+  const replyWithBlur = () => {
+    inputRef.current?.blur();
+    inputRef.current?.focus();
+    setLastCall('blur() then focus()');
+  };
+
   return (
     <View style={styles.screen}>
       <StatusBar style="dark" />
@@ -52,6 +58,9 @@ export default function App() {
       <View style={styles.row}>
         <Pressable style={[styles.button, styles.rowButton]} onPress={reply} testID="reply">
           <Text style={styles.buttonText}>Reply (focus())</Text>
+        </Pressable>
+        <Pressable style={[styles.buttonOutline, styles.rowButton]} onPress={replyWithBlur} testID="reply-blur">
+          <Text style={styles.buttonOutlineText}>blur() + focus()</Text>
         </Pressable>
       </View>
 
@@ -85,6 +94,15 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   buttonText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  buttonOutline: {
+    alignItems: 'center',
+    borderColor: '#111',
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingVertical: 14,
+  },
+  rowButton: { flex: 1 },
+  buttonOutlineText: { color: '#111', fontSize: 15, fontWeight: '600' },
   status: { backgroundColor: '#f3f3f3', borderRadius: 10, gap: 4, padding: 14 },
   mono: { color: '#111', fontFamily: 'monospace', fontSize: 14 },
 });
