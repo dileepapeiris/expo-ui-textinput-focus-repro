@@ -1,8 +1,8 @@
-expo/expo#54647 scripted run, 12/01/26, emulator Medium_Phone_API_37.0 (Android 17), @expo/ui 58.0.30
-20:46:08 cold start | mInputShown=false
-20:46:12 tap @expo/ui field + type 'Thanks' | mInputShown=true
-20:46:14 system back (keyevent 4) | mInputShown=false
-20:46:17 tap Reply (focus()) | mInputShown=false
-20:46:20 tap blur() + focus() | mInputShown=true
-20:46:26 RN field: tap, then system back | mInputShown=false
-20:46:29 tap Reply (RN focus()) | mInputShown=false
+expo/expo#54647 scripted run, 12/01/26, emulator Medium_Phone_API_37.0 (Android 17, soft keyboard), stock @expo/ui 58.0.30
+22:23:36 app open | mInputShown=false
+22:23:45 tap @expo/ui field + type 'Thanks' | mInputShown=true
+22:23:48 system back (keyevent 4) | mInputShown=false
+22:23:51 tap Reply (focus()) | mInputShown=false
+22:23:54 tap blur() + focus() | mInputShown=true
+22:24:00 RN field: tap, then system back | mInputShown=false
+22:24:03 tap Reply (RN focus()) | mInputShown=false
