@@ -1,6 +1,6 @@
 import { Host, TextInput, type TextInputRef } from '@expo/ui';
 import { StatusBar } from 'expo-status-bar';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -9,6 +9,7 @@ import {
 
 export default function App() {
   const inputRef = useRef<TextInputRef>(null);
+  const [focused, setFocused] = useState(false);
 
   return (
     <View style={styles.screen}>
@@ -25,8 +26,14 @@ export default function App() {
         <TextInput
           ref={inputRef}
           placeholder="Write a reply"
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         />
       </Host>
+
+      <View style={styles.status}>
+        <Text style={styles.mono}>focused: {String(focused)}</Text>
+      </View>
     </View>
   );
 }
@@ -44,4 +51,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 14,
   },
+  status: { backgroundColor: '#f3f3f3', borderRadius: 10, gap: 4, padding: 14 },
+  mono: { color: '#111', fontFamily: 'monospace', fontSize: 14 },
 });
