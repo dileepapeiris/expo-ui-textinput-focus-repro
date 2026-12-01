@@ -45,3 +45,32 @@ and a status block:
 Below it, a React Native `TextInput` with its own **Reply (RN focus())** button
 for comparison.
 
+## Steps
+
+1. Tap the composer and type.
+2. Press the system back gesture. The keyboard hides, the field keeps focus
+   (`focused: true`).
+3. Tap **Reply (focus())**.
+
+## Results
+
+Scripted with `adb` on 12/01/26; the IME state after each step comes from
+`dumpsys input_method` ([media/tap-log.txt](media/tap-log.txt)).
+
+| Step | focused | keyboard | IME `mInputShown` |
+| --- | --- | --- | --- |
+| Tap the field and type | true | shown | true |
+| System back | true | hidden | false |
+| **Reply (focus())** | true | hidden | **false** |
+| **blur() + focus()** | true | shown | true |
+| React Native field: tap, then system back | true | hidden | false |
+| **Reply (RN focus())** | true | hidden | false |
+
+Expected after **Reply (focus())**: the keyboard opens again. Actual: nothing
+happens, the keyboard stays hidden.
+
+![Keyboard shown, after back, after focus()](media/steps-02-03-04.png)
+
+Left to right: typing with the keyboard shown, after the back gesture (field
+still focused), after `focus()` (keyboard still hidden).
+
