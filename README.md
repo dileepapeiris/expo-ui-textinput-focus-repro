@@ -16,10 +16,10 @@ by `focus()` reopens it.
 | `react-native` | 0.88.1 |
 
 Device: emulator `Medium_Phone_API_37.0`, Android 17 (API 37), Gboard.
-See [media/emulator-info.txt](media/emulator-info.txt). The AVD has a hardware
-keyboard enabled, so Gboard shows its compact floating toolbar instead of the
-full key layout; the `keyboard` line in the status block and the IME state in
-the tap log are what to look at.
+See [media/emulator-info.txt](media/emulator-info.txt). The AVD runs with
+`hw.keyboard=no`, so Gboard shows its full key layout; the `keyboard` line in
+the status block and the IME state in the tap log confirm what the recording
+shows.
 
 ## Run
 

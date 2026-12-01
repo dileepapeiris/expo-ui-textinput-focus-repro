@@ -2,6 +2,6 @@ Emulator: Medium_Phone_API_37.0 (emulator-5554)
 Android: 17 (API 37)
 Build: CE2A.260420.019
 Screen: Physical size: 1080x2400
-Keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+Keyboard: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME (soft keyboard, AVD hw.keyboard=no)
 Host: macOS 27.2, Node v26.13.1, npm 11.20.0
 Captured: 12/01/26
