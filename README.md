@@ -104,3 +104,22 @@ Native core here rather than diverging from it; the difference is only that
 
 ![Scripted run](media/bug-recording.gif)
 
+## Likely cause
+
+`packages/expo-ui/android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt`,
+`rememberTextFieldCore`:
+
+```kotlin
+focus.handle {
+  focusRequester.requestFocus()
+}
+```
+
+`FocusRequester.requestFocus()` is a no-op on a node that already has focus, so
+no new input session starts and the IME stays hidden. Compose's own tap
+handling also calls `SoftwareKeyboardController.show()`; the `focus` handler
+does not.
+
+## Workaround
+
+Call `blur()` before `focus()` so a real focus transition happens.
