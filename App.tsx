@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import {
   Keyboard,
+  Pressable,
   StyleSheet,
   Text,
   View,
@@ -12,6 +13,7 @@ export default function App() {
   const inputRef = useRef<TextInputRef>(null);
   const [focused, setFocused] = useState(false);
   const [keyboardShown, setKeyboardShown] = useState(false);
+  const [lastCall, setLastCall] = useState('none yet');
 
   useEffect(() => {
     const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardShown(true));
@@ -21,6 +23,11 @@ export default function App() {
       hide.remove();
     };
   }, []);
+
+  const reply = () => {
+    inputRef.current?.focus();
+    setLastCall(`focus() while focused=${focused}`);
+  };
 
   return (
     <View style={styles.screen}>
@@ -42,9 +49,16 @@ export default function App() {
         />
       </Host>
 
+      <View style={styles.row}>
+        <Pressable style={[styles.button, styles.rowButton]} onPress={reply} testID="reply">
+          <Text style={styles.buttonText}>Reply (focus())</Text>
+        </Pressable>
+      </View>
+
       <View style={styles.status}>
         <Text style={styles.mono}>focused: {String(focused)}</Text>
         <Text style={styles.mono}>keyboard: {keyboardShown ? 'shown' : 'hidden'}</Text>
+        <Text style={styles.mono}>last call: {lastCall}</Text>
       </View>
     </View>
   );
@@ -63,6 +77,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 14,
   },
+  row: { flexDirection: 'row', gap: 10 },
+  button: {
+    alignItems: 'center',
+    backgroundColor: '#111',
+    borderRadius: 10,
+    paddingVertical: 14,
+  },
+  buttonText: { color: '#fff', fontSize: 15, fontWeight: '600' },
   status: { backgroundColor: '#f3f3f3', borderRadius: 10, gap: 4, padding: 14 },
   mono: { color: '#111', fontFamily: 'monospace', fontSize: 14 },
 });
