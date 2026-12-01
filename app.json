@@ -15,6 +15,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "dev.dileepapeiris.expouitextinputfocusrepro"
-    }
+    },
+    "newArchEnabled": true
   }
 }
