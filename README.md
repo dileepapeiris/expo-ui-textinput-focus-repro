@@ -120,6 +120,21 @@ no new input session starts and the IME stays hidden. Compose's own tap
 handling also calls `SoftwareKeyboardController.show()`; the `focus` handler
 does not.
 
+## Fix
+
+[patches/expo-ui-android-textinput-focus-keyboard.diff](patches/expo-ui-android-textinput-focus-keyboard.diff)
+reads `LocalSoftwareKeyboardController.current` in `rememberTextFieldCore` and
+calls `keyboardController?.show()` after `focusRequester.requestFocus()` in the
+`focus` handler. `show()` is a no-op while the keyboard is already visible, so
+`focus()` on an unfocused field behaves as before.
+
+To try it, apply the patch to `node_modules/@expo/ui/android`, remove the
+`android.publication` block from `node_modules/@expo/ui/expo-module.config.json`
+so Gradle compiles the module from source instead of the prebuilt AAR, and run
+`npx expo run:android` again.
+
+Same scripted run with the patch ([media/fixed-tap-log.txt](media/fixed-tap-log.txt)):
+
 ## Workaround
 
 Call `blur()` before `focus()` so a real focus transition happens.
