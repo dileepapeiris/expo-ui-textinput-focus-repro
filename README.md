@@ -135,6 +135,18 @@ so Gradle compiles the module from source instead of the prebuilt AAR, and run
 
 Same scripted run with the patch ([media/fixed-tap-log.txt](media/fixed-tap-log.txt)):
 
+| Step | Published 58.0.30 | With the patch |
+| --- | --- | --- |
+| System back | keyboard hidden, focused | keyboard hidden, focused |
+| **Reply (focus())** | keyboard hidden | **keyboard shown** |
+| **blur() + focus()** | keyboard shown | keyboard shown |
+| React Native **Reply (RN focus())** | keyboard hidden | keyboard hidden (unchanged) |
+
+![After focus(): before and after the fix](media/before-after-focus-call.png)
+
+Left: published package, `focus()` leaves the keyboard hidden. Right: with the
+patch, the keyboard is back.
+
 ## Workaround
 
 Call `blur()` before `focus()` so a real focus transition happens.
