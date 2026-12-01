@@ -85,3 +85,22 @@ Native core here rather than diverging from it; the difference is only that
 `@expo/ui` reaches the native `focus` handler, which calls
 `FocusRequester.requestFocus()` without showing the keyboard.
 
+## Media
+
+| File | Content |
+| --- | --- |
+| [media/01-initial.png](media/01-initial.png) | Cold start |
+| [media/02-typing.png](media/02-typing.png) | Typing, keyboard shown |
+| [media/03-after-back.png](media/03-after-back.png) | After the back gesture, field still focused |
+| [media/04-after-focus-call.png](media/04-after-focus-call.png) | After `focus()`, keyboard still hidden |
+| [media/05-after-blur-focus.png](media/05-after-blur-focus.png) | After `blur()` + `focus()`, keyboard shown |
+| [media/06-rn-after-back.png](media/06-rn-after-back.png) | React Native field after the back gesture |
+| [media/07-rn-after-focus-call.png](media/07-rn-after-focus-call.png) | React Native field after `focus()`, keyboard still hidden |
+| [media/steps-02-03-04.png](media/steps-02-03-04.png) | Steps 2 to 4 side by side |
+| [media/bug-recording.mp4](media/bug-recording.mp4) | Recording of the whole scripted run |
+| [media/bug-recording.gif](media/bug-recording.gif) | Same recording as GIF |
+| [media/tap-log.txt](media/tap-log.txt) | Timestamped steps with the IME state |
+| [media/emulator-info.txt](media/emulator-info.txt) | Emulator, keyboard and host versions |
+
+![Scripted run](media/bug-recording.gif)
+
