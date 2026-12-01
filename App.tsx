@@ -1,7 +1,8 @@
 import { Host, TextInput, type TextInputRef } from '@expo/ui';
 import { StatusBar } from 'expo-status-bar';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  Keyboard,
   StyleSheet,
   Text,
   View,
@@ -10,6 +11,16 @@ import {
 export default function App() {
   const inputRef = useRef<TextInputRef>(null);
   const [focused, setFocused] = useState(false);
+  const [keyboardShown, setKeyboardShown] = useState(false);
+
+  useEffect(() => {
+    const show = Keyboard.addListener('keyboardDidShow', () => setKeyboardShown(true));
+    const hide = Keyboard.addListener('keyboardDidHide', () => setKeyboardShown(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
 
   return (
     <View style={styles.screen}>
@@ -33,6 +44,7 @@ export default function App() {
 
       <View style={styles.status}>
         <Text style={styles.mono}>focused: {String(focused)}</Text>
+        <Text style={styles.mono}>keyboard: {keyboardShown ? 'shown' : 'hidden'}</Text>
       </View>
     </View>
   );
