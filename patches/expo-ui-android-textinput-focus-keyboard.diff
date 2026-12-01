@@ -1,0 +1,28 @@
+diff --git a/packages/expo-ui/android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt b/packages/expo-ui/android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt
+index df390ad155d..b6b21ef3af9 100644
+--- a/packages/expo-ui/android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt
++++ b/packages/expo-ui/android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt
+@@ -14,6 +14,7 @@ import androidx.compose.ui.focus.FocusRequester
+ import androidx.compose.ui.focus.focusRequester
+ import androidx.compose.ui.focus.onFocusChanged
+ import androidx.compose.ui.platform.LocalFocusManager
++import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+ import androidx.compose.ui.text.TextRange
+ import androidx.compose.ui.text.TextStyle
+ import androidx.compose.ui.text.input.ImeAction
+@@ -177,6 +178,7 @@ fun FunctionalComposableScope.rememberTextFieldCore(
+   onSelectionChanged: (TextFieldSelectionPayload) -> Unit
+ ): TextFieldCore {
+   val focusManager = LocalFocusManager.current
++  val keyboardController = LocalSoftwareKeyboardController.current
+   val focusRequester = remember { FocusRequester() }
+   val state = value
+ 
+@@ -187,6 +189,7 @@ fun FunctionalComposableScope.rememberTextFieldCore(
+   }
+   focus.handle {
+     focusRequester.requestFocus()
++    keyboardController?.show()
+   }
+   blur.handle {
+     focusManager.clearFocus()
